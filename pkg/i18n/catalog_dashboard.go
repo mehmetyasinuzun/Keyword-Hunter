@@ -2,13 +2,12 @@ package i18n
 
 func init() {
 	register("tr", map[string]string{
-		"dash.eyebrow":     "Canlı operasyon",
 		"dash.uniqueRecs":  "benzersiz kayıt",
 		"dash.searchesSub": "manuel + planlı çalışma",
 		"dash.highRisk":    "yüksek risk (Sev 3+)",
 		"dash.loading":     "yükleniyor…",
 		"dash.sevDist":     "Kritiklik Dağılımı",
-		"dash.sevHint":     "tıkla → filtrele",
+		"dash.sevHint":     "Seçilen seviye ve üzeri",
 		"dash.level":       "Seviye",
 		"dash.catDist":     "Kategori Dağılımı",
 		"dash.noData":      "Henüz veri yok.",
@@ -47,13 +46,12 @@ func init() {
 		"dash.map":         "Harita",
 	})
 	register("en", map[string]string{
-		"dash.eyebrow":     "Live operations",
 		"dash.uniqueRecs":  "unique records",
 		"dash.searchesSub": "manual + scheduled runs",
 		"dash.highRisk":    "high risk (Sev 3+)",
 		"dash.loading":     "loading…",
 		"dash.sevDist":     "Severity Distribution",
-		"dash.sevHint":     "click → filter",
+		"dash.sevHint":     "Selected level and above",
 		"dash.level":       "Level",
 		"dash.catDist":     "Category Distribution",
 		"dash.noData":      "No data yet.",

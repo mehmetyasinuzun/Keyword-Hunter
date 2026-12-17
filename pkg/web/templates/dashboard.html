@@ -19,7 +19,7 @@
     <a class="kh-stat blue" href="/results">
       <div class="label">{{t .Lang "dash.totalFindings"}}</div>
       <div class="value">{{.totalResults}}</div>
-      <div class="sub">{{.totalURLs}} {{t .Lang "dash.uniqueRecs"}}</div>
+      <div class="sub">{{t .Lang "dash.uniqueRecs"}}</div>
       <div class="icon">{{icon "database"}}</div>
     </a>
     <a class="kh-stat purple" href="/analytics">
@@ -85,16 +85,15 @@
       <button type="button" class="kh-btn sm subtle" data-action="copy" data-copy="{{.caseBrief}}">{{icon "copy"}} {{t .Lang "dash.copyCases"}}</button>
       <p class="kh-hint mt-2">{{t .Lang "dash.caseHint"}}</p>
       {{end}}
-      <hr class="kh-divider">
-      <div class="kh-card-title mb-3">{{icon "lightning"}} {{t .Lang "dash.quick"}}</div>
-      <nav class="quick">
+    </div>
+  </section>
+
+      <nav class="quick kh-section" aria-label="{{t .Lang "dash.quick"}}">
         <a href="/results?minCriticality=4"><span class="qi c-sev-5">{{icon "siren"}}</span><span><b>{{t .Lang "dash.q.critical"}}</b><small>{{t .Lang "dash.q.criticalS"}}</small></span>{{icon "arrow-right"}}</a>
         <a href="/results?sort=hits"><span class="qi c-sev-3">{{icon "target"}}</span><span><b>{{t .Lang "dash.q.hits"}}</b><small>{{t .Lang "dash.q.hitsS"}}</small></span>{{icon "arrow-right"}}</a>
         <a href="/watchlist"><span class="qi c-ok">{{icon "radar"}}</span><span><b>{{t .Lang "nav.watchlistLong"}}</b><small>{{t .Lang "dash.q.watchS"}}</small></span>{{icon "arrow-right"}}</a>
         <a href="/analytics"><span class="qi c-violet">{{icon "analytics"}}</span><span><b>{{t .Lang "nav.analytics"}}</b><small>{{t .Lang "dash.q.analyticsS"}}</small></span>{{icon "arrow-right"}}</a>
       </nav>
-    </div>
-  </section>
 
   <section class="kh-grid cols-3 kh-section">
     <div class="kh-card span-2">

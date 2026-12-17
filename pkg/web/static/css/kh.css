@@ -207,7 +207,7 @@ a:hover .kh-logo, .kh-logo:hover { filter: drop-shadow(0 0 14px rgba(34, 211, 23
   .kh-logo .l-ping { display: none; }
 }
 .kh-brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; white-space: nowrap; color: var(--text); }
-.kh-brand-tag { margin-left: auto; font: 700 .58rem/1 var(--font-mono); letter-spacing: .08em; padding: 4px 6px; border-radius: 5px; color: var(--on-primary); background: var(--brand-grad); }
+.kh-brand-tag { margin-left: auto; font: 700 .58rem/1 var(--font-mono); letter-spacing: .08em; padding: 4px 6px; border-radius: 5px; color: var(--text-2); background: var(--surface-2); }
 
 .kh-nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px 12px; display: flex; flex-direction: column; gap: 18px; }
 .kh-nav-group { display: flex; flex-direction: column; gap: 2px; }

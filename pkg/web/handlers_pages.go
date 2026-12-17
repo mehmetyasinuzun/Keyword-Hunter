@@ -355,7 +355,6 @@ func (s *Server) handleDashboard(c *gin.Context) {
 		"ActivePage":       "dashboard",
 		"totalResults":     totalResults,
 		"totalSearches":    totalSearches,
-		"totalURLs":        totalResults,
 		"recentResults":    recentResults,
 		"searchHistory":    searchHistory,
 		"categoryStats":    categoryStats,
