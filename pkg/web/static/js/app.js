@@ -274,8 +274,14 @@
         catch (_) {
             const ta = doc.createElement('textarea'); ta.value = String(text); ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
             doc.body.appendChild(ta); ta.select();
-            try { doc.execCommand('copy'); ok(); } catch (e) { KH.toast(KH.tr('Kopyalanamadı', 'Copy failed'), 'err'); }
-            ta.remove();
+            try {
+                if (!doc.execCommand('copy')) throw new Error('copy');
+                ok();
+            } catch (_) {
+                KH.toast(KH.tr('Kopyalanamadı', 'Copy failed'), 'err');
+            } finally {
+                ta.remove();
+            }
         }
     };
 
