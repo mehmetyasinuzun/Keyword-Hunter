@@ -638,18 +638,21 @@
             chip.setAttribute('href', '/account#security-2fa');
             const sd = doc.getElementById('kh-sys-dot'), st = doc.getElementById('kh-sys-txt');
             if (sd) sd.className = 'kh-dot warn';
-            if (st) { st.textContent = 'Tor · —'; st.title = tip; }
+            if (st) { st.textContent = '—'; st.title = tip; }
             return;
         }
         KH.api('/api/monitor/summary').then(d => {
             const up = d.enginesActiveUp || 0, total = d.enginesActive || 0;
             const cls = total === 0 ? 'unknown' : up === 0 ? 'down' : (up < total / 2 ? 'warn' : 'up');
             chip.querySelector('.kh-dot').className = 'kh-dot pulse ' + cls;
-            chip.querySelector('.txt').textContent = up + '/' + total + ' ' + KH.t('shell.engines', 'motor');
-            chip.title = KH.tr('Aktif motorlardan çevrimiçi: ', 'Active engines online: ') + up + '/' + total + ' · ' + KH.tr('Planlı tarama: ', 'Scheduled: ') + (d.scheduledActive || 0) + '/' + (d.scheduledTotal || 0) + (d.schedulerBusy ? KH.tr(' · tarama sürüyor', ' · scan running') : '');
+            const ratio = total ? up + '/' + total : '—';
+            const empty = KH.tr('Aktif motor yok', 'No active engines');
+            chip.querySelector('.txt').textContent = total ? ratio + ' ' + KH.t('shell.engines', 'motor') : empty;
+            chip.title = (total ? KH.tr('Çevrimiçi motorlar: ', 'Engines online: ') + ratio : empty)
+                + ' · ' + KH.tr('Aktif plan: ', 'Active schedules: ') + (d.scheduledActive || 0) + (d.schedulerBusy ? KH.tr(' · tarama sürüyor', ' · scan running') : '');
             const sd = doc.getElementById('kh-sys-dot'), st = doc.getElementById('kh-sys-txt');
             if (sd) sd.className = 'kh-dot ' + cls;
-            if (st) st.textContent = 'Tor · ' + up + '/' + total;
+            if (st) st.textContent = KH.tr('Motorlar', 'Engines') + ' · ' + ratio;
         }).catch(() => { });
     }
 

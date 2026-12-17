@@ -7,8 +7,8 @@
     function loadEngineHealth() {
         KH.api('/api/monitor/summary').then(d => {
             const up = d.enginesActiveUp || 0, act = d.enginesActive || 0;
-            $('engine-up').textContent = up + '/' + act;
-            $('engine-sub').textContent = T('aktif motorlardan çevrimiçi · ', 'active engines online · ') + (d.scheduledActive || 0) + T(' planlı tarama', ' scheduled');
+            $('engine-up').textContent = act ? up + '/' + act : '—';
+            $('engine-sub').textContent = (act ? T('çevrimiçi', 'online') : T('Aktif motor yok', 'No active engines')) + ' · ' + (d.scheduledActive || 0) + T(' planlı tarama', ' scheduled');
             $('engine-stat').className = 'kh-stat ' + (act === 0 ? 'blue' : up === 0 ? 'red' : (up < act / 2 ? 'amber' : 'green'));
         }).catch(() => { $('engine-sub').textContent = T('alınamadı', 'unavailable'); });
     }
