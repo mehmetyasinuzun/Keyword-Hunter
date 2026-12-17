@@ -137,6 +137,9 @@ func TestCaseStatus_FilterUpdateAndCounts(t *testing.T) {
 			t.Errorf("%q geçerli olmalı", s)
 		}
 	}
+	if ValidCaseStatus("none") {
+		t.Fatal("none is a filter, not a stored status")
+	}
 	if ValidCaseStatus("closed") {
 		t.Error("bilinmeyen durum geçersiz olmalı")
 	}
@@ -158,7 +161,7 @@ func TestCaseStatus_FilterUpdateAndCounts(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for status, want := range map[string]int{"investigating": 1, "dismissed": 1, "any": 2, "new": 0, "bogus": 4} {
+	for status, want := range map[string]int{"investigating": 1, "dismissed": 1, "any": 2, "none": 2, "new": 0, "bogus": 4} {
 		_, total, err := db.GetResultsFiltered(ResultFilter{CaseStatus: status})
 		if err != nil || total != want {
 			t.Errorf("CaseStatus=%q total=%d, beklenen %d (%v)", status, total, want, err)

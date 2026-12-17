@@ -603,7 +603,7 @@ type ResultFilter struct {
 	Category       string // tam eşleşme
 	MinCriticality int
 	Tag            string // result_tags tam eşleşme
-	CaseStatus     string // "", "new", "investigating", "confirmed", "dismissed", "any" (durumu olan)
+	CaseStatus     string // "", "new", "investigating", "confirmed", "dismissed", "any" (durumu olan), "none" (durumsuz)
 	Sort           string // "newest" (varsayılan), "oldest", "criticality", "hits"
 	Limit          int
 	Offset         int
@@ -682,6 +682,8 @@ func (db *DB) GetResultsFiltered(f ResultFilter) ([]SearchResult, int, error) {
 	if cs := strings.TrimSpace(f.CaseStatus); cs != "" {
 		if cs == "any" {
 			where = append(where, "COALESCE(case_status,'') <> ''")
+		} else if cs == "none" {
+			where = append(where, "(case_status IS NULL OR case_status = '')")
 		} else if ValidCaseStatus(cs) {
 			where = append(where, "case_status = ?")
 			args = append(args, cs)
@@ -781,9 +783,10 @@ func (db *DB) CaseCounts() (map[string]int, error) {
 	for rows.Next() {
 		var st string
 		var n int
-		if rows.Scan(&st, &n) == nil {
-			out[st] = n
+		if err := rows.Scan(&st, &n); err != nil {
+			return nil, err
 		}
+		out[st] = n
 	}
 	return out, rows.Err()
 }

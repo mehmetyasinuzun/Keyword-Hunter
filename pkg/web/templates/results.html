@@ -48,6 +48,7 @@
         <select class="kh-select sm" id="f-case" name="case" data-change="filter-auto">
           <option value=""{{if eq .filter.CaseStatus ""}} selected{{end}}>{{t .Lang "common.all"}}</option>
           <option value="any"{{if eq .filter.CaseStatus "any"}} selected{{end}}>{{t .Lang "results.case.any"}}</option>
+          <option value="none"{{if eq .filter.CaseStatus "none"}} selected{{end}}>{{t .Lang "results.case.none"}}</option>
           <option value="new"{{if eq .filter.CaseStatus "new"}} selected{{end}}>{{t .Lang "results.case.new"}}</option>
           <option value="investigating"{{if eq .filter.CaseStatus "investigating"}} selected{{end}}>{{t .Lang "results.case.inv"}}</option>
           <option value="confirmed"{{if eq .filter.CaseStatus "confirmed"}} selected{{end}}>{{t .Lang "results.case.ok"}}</option>
