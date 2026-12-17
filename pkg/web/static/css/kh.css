@@ -364,7 +364,6 @@ svg.kh-theme-ico { display: none; }
 @media (max-width: 720px) {
   .kh-grid.cols-3, .kh-grid.cols-2 { grid-template-columns: minmax(0, 1fr); }
   .kh-grid.cols-4, .kh-grid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .kh-stat { padding: 14px 16px; } .kh-stat .value { font-size: 1.6rem; } .kh-stat .icon { width: 30px; height: 30px; right: 12px; top: 12px; }
   .kh-grid .span-2, .kh-grid .span-3 { grid-column: auto; }
   .kh-page { padding: 18px 16px 48px; }
 }
@@ -397,10 +396,11 @@ svg.kh-theme-ico { display: none; }
 }
 a.kh-stat:hover { border-color: var(--primary); }
 a.kh-stat { color: inherit; text-decoration: none !important; display: block; }
-.kh-stat .label { padding-right: 46px; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
-.kh-stat .value { font: 800 2rem/1.1 var(--font-mono); letter-spacing: -.03em; margin-top: 8px; color: var(--tone); font-variant-numeric: tabular-nums; }
+.kh-stat .label { padding-right: 26px; font-size: .82rem; font-weight: 600; color: var(--text-2); overflow-wrap: anywhere; }
+.kh-stat .value { font: 800 2rem/1.1 var(--font-mono); letter-spacing: -.03em; margin-top: 8px; color: var(--text); font-variant-numeric: tabular-nums; }
 .kh-stat .sub { font-size: .78rem; color: var(--text-2); margin-top: 6px; }
-.kh-stat .icon { position: absolute; right: 16px; top: 16px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); font-size: 1.15rem; }
+.kh-stat .icon { position: absolute; top: 18px; right: 16px; color: var(--tone); }
+@media (max-width: 720px) { .kh-stat { padding: 14px; } .kh-stat .icon { display: none; } .kh-stat .label { padding-right: 0; } .kh-stat .value { font-size: 1.5rem; } }
 .kh-stat.blue { --tone: var(--sev-1); } .kh-stat.purple { --tone: var(--violet); } .kh-stat.green { --tone: var(--ok); }
 .kh-stat.red { --tone: var(--err); } .kh-stat.amber { --tone: var(--warn); } .kh-stat.cyan { --tone: var(--sev-2); } .kh-stat.orange { --tone: var(--sev-4); }
 

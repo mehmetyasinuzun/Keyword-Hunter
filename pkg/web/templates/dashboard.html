@@ -6,9 +6,7 @@
 <main id="main" class="kh-page">
   <header class="kh-header">
     <div>
-      <div class="kh-eyebrow"><span class="kh-dot up pulse"></span> {{t .Lang "dash.eyebrow"}}</div>
       <h1 class="kh-title">{{t .Lang "dash.title"}}</h1>
-      <p class="kh-subtitle">{{t .Lang "dash.subtitle"}}</p>
     </div>
     <div class="kh-actions">
       <a href="/api/export/results?format=csv" class="kh-btn subtle" title="CSV">{{icon "download"}} CSV</a>
@@ -20,19 +18,19 @@
   <section class="kh-grid cols-4 kh-section">
     <a class="kh-stat blue" href="/results">
       <div class="label">{{t .Lang "dash.totalFindings"}}</div>
-      <div class="value" data-countup>{{.totalResults}}</div>
+      <div class="value">{{.totalResults}}</div>
       <div class="sub">{{.totalURLs}} {{t .Lang "dash.uniqueRecs"}}</div>
       <div class="icon">{{icon "database"}}</div>
     </a>
     <a class="kh-stat purple" href="/analytics">
       <div class="label">{{t .Lang "dash.totalSearches"}}</div>
-      <div class="value" data-countup>{{.totalSearches}}</div>
+      <div class="value">{{.totalSearches}}</div>
       <div class="sub">{{t .Lang "dash.searchesSub"}}</div>
       <div class="icon">{{icon "search"}}</div>
     </a>
     <a class="kh-stat red" href="/results?minCriticality=5">
       <div class="label">{{t .Lang "dash.critical"}}</div>
-      <div class="value" data-countup>{{index .criticalityStats 5}}</div>
+      <div class="value">{{index .criticalityStats 5}}</div>
       <div class="sub">{{.highRiskCount}} {{t .Lang "dash.highRisk"}}</div>
       <div class="icon">{{icon "siren"}}</div>
     </a>
@@ -55,7 +53,7 @@
       <div class="sev-cells kh-stagger">
         {{range .sevList}}
         <a class="sev-cell s{{.Level}}" href="/results?minCriticality={{.Level}}" title="{{.Desc}}">
-          <span class="n" data-countup>{{.Count}}</span>
+          <span class="n">{{.Count}}</span>
           <span class="l">SEV {{.Level}}</span>
           <span class="p">{{pct $.Lang .Pct}}</span>
         </a>
