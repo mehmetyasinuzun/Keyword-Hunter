@@ -296,72 +296,25 @@ func (s *Server) handleDashboard(c *gin.Context) {
 	categoryStats, _ := s.getCategoryStats()
 	criticalityStats, _ := s.getCriticalityStats()
 
-	// Kritiklik tanımları
-	critDescs := map[int]string{
-		1: "Seviye 1 (Düşük): Genel forum tartışmaları, haberler ve düşük riskli içerikler.",
-		2: "Seviye 2 (Orta): Şüpheli aktiviteler, doğrulanmamış sızıntı iddiaları.",
-		3: "Seviye 3 (Yüksek): Doğrulanmış veri sızıntıları, hassas kişisel bilgiler (PII).",
-		4: "Seviye 4 (Kritik): Veritabanı sızıntıları, kredi kartı bilgileri, illegal ticaret.",
-		5: "Seviye 5 (Acil): Ransomware, 0day exploitler, devlet sırları ve çok yüksek riskli içerikler.",
+	lang := requestLang(c)
+	counts, caseErr := s.db.CaseCounts()
+	if caseErr != nil {
+		logger.Error("Vaka sayıları alınamadı: %v", caseErr)
 	}
-
-	// ═══════════════════════════════════════════════════════════════════════
-	// ALGORITHM HEALTH METRICS - Kategorizasyon etkinliğini ölç
-	// ═══════════════════════════════════════════════════════════════════════
-
-	// 1. Sınıflandırma Oranı: "Genel" dışı kategorilerin yüzdesi
-	classifiedCount := 0
-	genelCount := 0
-	for cat, count := range categoryStats {
-		if cat == "Genel" || cat == "" {
-			genelCount += count
-		} else {
-			classifiedCount += count
-		}
+	type caseRow struct {
+		Status, Label string
+		Count         int
 	}
-	classificationRate := 0.0
-	if totalResults > 0 {
-		classificationRate = float64(classifiedCount) / float64(totalResults) * 100
-	}
-
-	// 2. Kritiklik Çeşitliliği: Tüm seviyelerin kullanım dengesi (0-100)
-	// Sadece Seviye 1'e yığılma = düşük çeşitlilik
-	critDiversity := 0.0
-	usedLevels := 0
-	for i := 1; i <= 5; i++ {
-		if criticalityStats[i] > 0 {
-			usedLevels++
-		}
-	}
-	critDiversity = float64(usedLevels) / 5.0 * 100
-
-	// 3. Yüksek Riskli Tespit Oranı: Seviye 3-5 oranı
-	highRiskCount := criticalityStats[3] + criticalityStats[4] + criticalityStats[5]
-	highRiskRate := 0.0
-	if totalResults > 0 {
-		highRiskRate = float64(highRiskCount) / float64(totalResults) * 100
-	}
-
-	// 4. Genel Sağlık Skoru (0-100)
-	// Formül: (%40 sınıflandırma + %30 çeşitlilik + %30 yüksek risk tespiti)
-	riskContribution := highRiskRate * 3
-	if riskContribution > 30.0 {
-		riskContribution = 30.0
-	}
-	healthScore := (classificationRate * 0.4) + (critDiversity * 0.3) + riskContribution
-	if healthScore > 100 {
-		healthScore = 100
-	}
-
-	// Sağlık durumu metni
-	healthStatus := "iyi"
-	healthColor := "green"
-	if healthScore < 40 {
-		healthStatus = "zayıf"
-		healthColor = "red"
-	} else if healthScore < 70 {
-		healthStatus = "orta"
-		healthColor = "yellow"
+	var cases []caseRow
+	var brief strings.Builder
+	brief.WriteString("KeywordHunter · " + i18n.T(lang, "dash.cases") + " · " + time.Now().UTC().Format(time.RFC3339))
+	for _, item := range []struct{ status, key string }{
+		{"none", "none"}, {"new", "new"}, {"investigating", "inv"}, {"confirmed", "ok"}, {"dismissed", "dis"},
+	} {
+		label := i18n.T(lang, "results.case."+item.key)
+		n := counts[item.status]
+		cases = append(cases, caseRow{item.status, label, n})
+		brief.WriteString("\n" + label + ": " + strconv.Itoa(n))
 	}
 
 	// Kategori listesi: sayıya göre azalan, yüzde ile (şablonda ilerleme çubuğu)
@@ -393,7 +346,7 @@ func (s *Server) handleDashboard(c *gin.Context) {
 	}
 	sevs := make([]sevRow, 0, 5)
 	for i := 1; i <= 5; i++ {
-		sevs = append(sevs, sevRow{Level: i, Count: criticalityStats[i], Pct: percent(criticalityStats[i], totalResults), Desc: critDescs[i]})
+		sevs = append(sevs, sevRow{Level: i, Count: criticalityStats[i], Pct: percent(criticalityStats[i], totalResults), Desc: i18n.T(lang, "dash.sevLink") + " " + strconv.Itoa(i)})
 	}
 
 	s.render(c, http.StatusOK, "dashboard.html", gin.H{
@@ -407,19 +360,10 @@ func (s *Server) handleDashboard(c *gin.Context) {
 		"searchHistory":    searchHistory,
 		"categoryStats":    categoryStats,
 		"criticalityStats": criticalityStats,
-		"critDescs":        critDescs,
-		// Algorithm Health Metrics
-		"classificationRate": int(classificationRate),
-		"classifiedCount":    classifiedCount,
-		"genelCount":         genelCount,
-		"genelRate":          100 - int(classificationRate),
-		"critDiversity":      int(critDiversity),
-		"usedLevels":         usedLevels,
-		"highRiskCount":      highRiskCount,
-		"highRiskRate":       int(highRiskRate),
-		"healthScore":        int(healthScore),
-		"healthStatus":       healthStatus,
-		"healthColor":        healthColor,
+		"caseRows":         cases,
+		"caseError":        caseErr != nil,
+		"caseBrief":        brief.String(),
+		"highRiskCount":    criticalityStats[3] + criticalityStats[4] + criticalityStats[5],
 	})
 }
 

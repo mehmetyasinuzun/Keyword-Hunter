@@ -73,17 +73,18 @@
     </div>
 
     <div class="kh-card">
-      <div class="kh-card-title">{{icon "lab"}} {{t .Lang "dash.health"}}</div>
-      <div class="health">
-        <div class="kh-ring tone-{{.healthColor}}" data-ring="{{.healthScore}}"><span>{{pct .Lang .healthScore}}</span></div>
-        <dl class="health-list">
-          <div><dt>{{t .Lang "dash.classified"}}</dt><dd>{{pct .Lang .classificationRate}} <small>({{.classifiedCount}}/{{.totalResults}})</small></dd></div>
-          <div><dt>{{t .Lang "dash.diversity"}}</dt><dd>{{.usedLevels}}/5</dd></div>
-          <div><dt>{{t .Lang "dash.highRiskRate"}}</dt><dd>{{pct .Lang .highRiskRate}}</dd></div>
-          <div><dt>{{t .Lang "dash.generic"}}</dt><dd>{{.genelCount}}</dd></div>
-        </dl>
-      </div>
-      <p class="kh-hint mt-4">{{t .Lang "dash.healthNote"}}</p>
+      <h2 class="kh-card-title" id="case-title">{{t .Lang "dash.cases"}}</h2>
+      {{if .caseError}}
+      <p class="kh-hint">{{t .Lang "dash.caseError"}}</p>
+      {{else}}
+      <nav class="case-list" aria-labelledby="case-title">
+        {{range .caseRows}}
+        <a href="/results?case={{.Status}}"><span>{{.Label}}</span><strong>{{.Count}}</strong>{{icon "arrow-right"}}</a>
+        {{end}}
+      </nav>
+      <button type="button" class="kh-btn sm subtle" data-action="copy" data-copy="{{.caseBrief}}">{{icon "copy"}} {{t .Lang "dash.copyCases"}}</button>
+      <p class="kh-hint mt-2">{{t .Lang "dash.caseHint"}}</p>
+      {{end}}
       <hr class="kh-divider">
       <div class="kh-card-title mb-3">{{icon "lightning"}} {{t .Lang "dash.quick"}}</div>
       <nav class="quick">
