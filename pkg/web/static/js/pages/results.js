@@ -159,7 +159,16 @@
         KH.render(el, KH.html`${list.map(t => KH.html`<a class="kh-tag" href="${'/results?tag=' + encodeURIComponent(t)}">${t}</a>`)}`);
     }
     async function saveCase(row, status, note) {
-        return KH.api('/api/results/' + encodeURIComponent(row.dataset.id) + '/case', { method: 'POST', body: { status, note } });
+        // Durum ve not aynı istekte kaydedilir. İkinci düzenleme eski değeri geri yazmasın.
+        const statusField = row.querySelector('[data-field="case"]');
+        const noteButton = row.querySelector('.note-btn');
+        statusField.disabled = noteButton.disabled = true;
+        try {
+            await KH.api('/api/results/' + encodeURIComponent(row.dataset.id) + '/case', { method: 'POST', body: { status, note } });
+            statusField.dataset.saved = status;
+        } finally {
+            statusField.disabled = noteButton.disabled = false;
+        }
     }
 
     // ── Toplu etiketleme ────────────────────────────────────────────────
@@ -332,11 +341,14 @@
         },
         'update-case': async (sel) => {
             const row = rowOf(sel);
-            sel.className = 'kh-select sm case-sel cs-' + sel.value;
             try {
                 await saveCase(row, sel.value, row.querySelector('.note-btn').dataset.note || '');
                 KH.toast(T('Vaka güncellendi', 'Case updated'), 'ok', 1500); flash(row);
-            } catch (e) { KH.toast(e.message, 'err'); }
+            } catch (e) {
+                sel.value = sel.dataset.saved;
+                KH.toast(e.message, 'err');
+            }
+            sel.className = 'kh-select sm case-sel cs-' + sel.value;
         },
         'edit-note': async (btn) => {
             const row = rowOf(btn);

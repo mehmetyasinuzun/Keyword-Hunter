@@ -156,7 +156,7 @@
           <td class="center c-hits" data-label="{{t $.Lang "results.col.hits"}}"><span id="count-{{.ID}}" class="hits{{if gt .KeywordCount 0}} pos{{end}}">{{.KeywordCount}}</span></td>
           <td class="c-case">
             <div class="case-box">
-              <select class="kh-select sm case-sel cs-{{.CaseStatus}}" data-field="case" data-change="update-case" aria-label="{{t $.Lang "results.caseLabel"}}"{{if not $.CanWrite}} disabled{{end}}>
+              <select class="kh-select sm case-sel cs-{{.CaseStatus}}" data-field="case" data-saved="{{.CaseStatus}}" data-change="update-case" aria-label="{{t $.Lang "results.caseLabel"}}"{{if not $.CanWrite}} disabled{{end}}>
                 <option value=""{{if eq .CaseStatus ""}} selected{{end}}>—</option>
                 <option value="new"{{if eq .CaseStatus "new"}} selected{{end}}>{{t $.Lang "results.case.new"}}</option>
                 <option value="investigating"{{if eq .CaseStatus "investigating"}} selected{{end}}>{{t $.Lang "results.case.inv"}}</option>
