@@ -5,7 +5,7 @@
      1. Tokens      — renk/tipografi/aralık/gölge/hareket değişkenleri
                       (koyu = varsayılan, açık = [data-theme=light] ya da
                       [data-theme=auto] + prefers-color-scheme: light)
-     2. Base        — sıfırlama, gövde, arka plan atmosferi, odak, seçim
+     2. Base        — sıfırlama, gövde, odak, seçim
      3. Shell       — yan menü, üst bar, mobil çekmece, komut paleti
      4. Components  — kart, istatistik, buton, rozet, form, tablo, modal, toast…
      5. Motion      — giriş/çıkış, kademeli görünüm, view-transitions
@@ -15,7 +15,6 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── 1. TOKENS ─────────────────────────────────────────────────────────── */
-@property --kh-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 :root {
   color-scheme: dark;
@@ -70,7 +69,7 @@
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   /* Ölçü */
-  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 22px;
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 14px;
   --sidebar-w: 248px; --sidebar-w-collapsed: 72px; --topbar-h: 60px;
   /* Hareket */
   --ease-out: cubic-bezier(.16, 1, .3, 1);
@@ -141,30 +140,6 @@ body {
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'cv11', 'ss01';
   transition: background-color var(--dur-3) var(--ease-out), color var(--dur-3) var(--ease-out);
-}
-/* Atmosfer: yavaş süzülen aurora + maskeli ızgara (performans: yalnız transform) */
-body::before {
-  content: ''; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(38% 32% at 18% 12%, var(--aura-2), transparent 70%),
-    radial-gradient(32% 30% at 86% 18%, var(--aura-1), transparent 70%),
-    radial-gradient(40% 36% at 70% 92%, var(--aura-3), transparent 70%);
-  animation: kh-aurora 38s var(--ease-in-out) infinite alternate;
-  will-change: transform;
-}
-body::after {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-}
-@keyframes kh-aurora {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
-  100% { transform: translate3d(-3%, -1%, 0) scale(1.02); }
 }
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -398,20 +373,9 @@ svg.kh-theme-ico { display: none; }
 .kh-card {
   position: relative; isolation: isolate; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
   padding: 22px; box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
   transition: border-color var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
 }
-.kh-card::after, .kh-stat::after {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--primary-soft), transparent 45%);
-  transition: opacity var(--dur-3) var(--ease-out);
-}
-.kh-card:hover::after, .kh-stat:hover::after { opacity: 1; }
-.kh-card:hover { border-color: var(--border-strong); }
-.kh-card.accent { border-color: transparent; background:
-    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
-    conic-gradient(from var(--kh-angle), var(--border-strong), var(--brand-1), var(--brand-2), var(--brand-3), var(--border-strong) 40%, var(--border-strong)) border-box;
-  animation: kh-border-spin 8s linear infinite; }
+.kh-card.accent { border-color: var(--border-strong); }
 .kh-card.flush { padding: 0; overflow: hidden; }
 .kh-card.flush > .kh-card-title { padding: 18px 20px 0; }
 .kh-card.flush > .kh-card-head { padding: 16px 20px; margin: 0; border-bottom: 1px solid var(--border); }
@@ -428,12 +392,10 @@ svg.kh-theme-ico { display: none; }
 .kh-stat {
   position: relative; isolation: isolate; overflow: hidden; padding: 18px 20px; border-radius: var(--radius-lg);
   background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   transition: transform var(--dur-3) var(--ease-out), border-color var(--dur-3), box-shadow var(--dur-3);
   --tone: var(--primary);
 }
-.kh-stat::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--tone), transparent); opacity: .7; }
-.kh-stat:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--tone) 35%, var(--border)); box-shadow: var(--shadow-md); }
+a.kh-stat:hover { border-color: var(--primary); }
 a.kh-stat { color: inherit; text-decoration: none !important; display: block; }
 .kh-stat .label { padding-right: 46px; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
 .kh-stat .value { font: 800 2rem/1.1 var(--font-mono); letter-spacing: -.03em; margin-top: 8px; color: var(--tone); font-variant-numeric: tabular-nums; }
@@ -687,7 +649,6 @@ details.kh-details[open] > summary::before { transform: rotate(90deg); }
 @keyframes kh-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kh-pop { from { transform: scale(.6) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes kh-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes kh-border-spin { to { --kh-angle: 360deg; } }
 @keyframes kh-toast-in { from { opacity: 0; transform: translateX(24px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes kh-toast-out { to { opacity: 0; transform: translateX(24px) scale(.96); } }
 @keyframes kh-toast-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }

@@ -575,22 +575,6 @@
         KH.openModal(o);
     }
 
-    // ── Görsel cila: spotlight, sayaç, halka, görünürlük ────────────────
-    let spotRaf = 0, spotEv = null;
-    doc.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse' || reducedMotion) return;
-        spotEv = e;
-        if (spotRaf) return;
-        spotRaf = requestAnimationFrame(() => {
-            spotRaf = 0;
-            const el = spotEv.target.closest && spotEv.target.closest('.kh-card, .kh-stat');
-            if (!el) return;
-            const r = el.getBoundingClientRect();
-            el.style.setProperty('--mx', (spotEv.clientX - r.left) + 'px');
-            el.style.setProperty('--my', (spotEv.clientY - r.top) + 'px');
-        });
-    }, { passive: true });
-
     /** Sayısal metni 0'dan hedefe akıcı sayar (biçim korunur: "1.234", "%60", "3/10"). */
     KH.countUp = function (el, to, opts) {
         opts = opts || {};
