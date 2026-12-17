@@ -72,9 +72,14 @@ gereken sözleşmeyi tanımlar.
 </html>
 ```
 
-Giriş ekranları (`login.html`, `login_2fa.html`) kabuğu kullanmaz; ortak bölünmüş
-ekran parçaları `partials/auth.html` içindedir (`{{template "auth_hero" .}}`,
-`{{template "auth_tools" .}}`) ve stilleri `static/css/pages/login.css`'tedir.
+Giriş ve ikinci doğrulama adımı aynı tek sütunlu form düzenini kullanır.
+Tema ve dil düğmeleri `partials/auth.html` içindeki `auth_tools` şablonunda,
+form stilleri `static/css/pages/login.css` dosyasındadır.
+
+Paneldeki vaka sayıları `CaseCounts` ile okunur. `none` yalnızca bir filtre
+değeridir. Devir özeti sunucuda zaman ve sayılardan oluşturulur. Ham kayıtları
+ve analist notlarını bu metne eklemeyin. Her iki dildeki çıktıyı
+`go test ./pkg/web -run TestCaseHandoff` ile kontrol edebilirsiniz.
 
 Şablon yardımcıları: `t`, `pct` (dil duyarlı yüzde), `tags`, `truncate`, `formatTime`,
 `isoTime`, `initials`, `icon`. Hata sayfaları için `s.renderError(c, 404|403)`.

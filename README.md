@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-  <img alt="KeywordHunter — Dark Web Cyber Threat Intelligence Platform" src="docs/assets/banner-dark.svg" width="100%">
-</picture>
+# KeywordHunter
 
 [![CI](https://github.com/mehmetyasinuzun/Keyword-Hunter/actions/workflows/ci.yml/badge.svg)](https://github.com/mehmetyasinuzun/Keyword-Hunter/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mehmetyasinuzun/Keyword-Hunter?display_name=tag&sort=semver&color=6366f1)](https://github.com/mehmetyasinuzun/Keyword-Hunter/releases)
@@ -13,9 +10,7 @@
 [![CSP](https://img.shields.io/badge/CSP-script%20%2B%20style%20'self'-34d399)](docs/FRONTEND.md)
 ![Platforms](https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20windows-a855f7)
 
-**Tor ağındaki onion arama motorlarını eşzamanlı tarayan, bulguları otomatik sınıflandıran,
-IOC çıkaran, siteleri izleyen ve yeni tehditleri anında bildiren — tek ikili dosyadan oluşan
-CTI platformu.**
+KeywordHunter, tehdit istihbaratı ekiplerinin bulguları birlikte inceleyip kararlarını kaydettiği bir çalışma alanıdır. Ekip değişiminde ham kayıtları paylaşmadan açık işleri özetleyebilirsiniz. Go sunucusu bulguları SQLite’ta tutar. Arayüz Türkçe ve İngilizce çalışır.
 
 [Özellikler](#-özellikler) · [Hızlı Başlangıç](#-hızlı-başlangıç) · [Motorlar](#️-arama-motorları) · [Ekran Görüntüleri](#️-ekran-görüntüleri) · [Mimari](#-mimari) · [Güvenlik](#️-güvenlik-modeli) · [**English**](README.en.md)
 
@@ -28,19 +23,19 @@ CTI platformu.**
   <img src="docs/screenshots/dashboard-light.jpg" alt="Operasyon paneli — açık tema" width="49%">
 </p>
 
-## 🎯 Neden KeywordHunter?
+## Vardiya devri
 
-- **Tek konsol, tüm akış:** ara → sınıflandır → IOC çıkar → izle → bildir → STIX ile dışa aktar.
-- **Tor-only, yerel-öncelikli:** tüm dış trafik Tor üzerinden çıkar; veri yalnızca sizin SQLite dosyanızda. CDN yok, telemetri yok.
-- **Tek ikili, sıfır bağımlılık:** saf Go (CGO yok), altı platform, Docker imajı hazır.
-- **Ekip için tasarlandı:** admin / analist / izleyici rolleri, vaka durumu ve analist notları, planlı taramalar, webhook (Slack / Discord / Teams / SIEM), SOAR/SIEM otomasyonu için kişisel API token'ları.
-- **Analist deneyimi:** komut paleti (<kbd>Ctrl</kbd>+<kbd>K</kbd>), klavye kısayolları, açık/koyu/sistem teması, Türkçe + İngilizce arayüz, mobil uyumlu.
+Yukarıdaki örnekte 36 bulgu var. Altısına durum atanmamış, onu yeni olarak işaretlenmiş, beşinin incelemesi sürüyor. Kritiklik seviyesi bir bulgunun önemini gösterir. İnceleme sırasını devralan kişi ise hangi kayıtta ne yapıldığını bilmek ister.
+
+1. **Vaka durumları → Durum atanmamış** bağlantısıyla henüz durum seçilmemiş kayıtları açın. Bu filtrenin karşılığı `case=none`. **Yeni** olarak işaretlenen kayıtlar ayrı listelenir.
+2. **İnceleniyor** listesinden devam eden bir kaydı açın. Son kontrolü ve yanıt bekleyen soruyu nota yazın. Örneğin “Birim sorumlusu bildirimi doğruladı. Etkilenen hesaplara haber verildi mi?”
+3. Paneli yenileyip **Devir özetini kopyala** düğmesine basın. Özette UTC zamanı ve her durumdaki kayıt sayısı bulunur. Başlıklar, adresler, sorgular ve notlar panoya kopyalanmaz.
 
 ## ✨ Özellikler
 
 | Modül | Yetenekler |
 |---|---|
-| 🔎 **Arama** | 10 canlı doğrulanmış onion motorunda paralel tarama, motor bazında canlı ilerleme (SSE), sayfalama, otomatik kritiklik (1-5) ve kategori (TR · EN · RU · DE · ES · PT sinyaller; aksan/büyük-küçük harf duyarsız, kelime sınırlı kök eşleşmesi), tekilleştirme |
+| 🔎 **Arama** | Onion motorlarında paralel tarama, motor bazında canlı ilerleme (SSE), sayfalama, otomatik kritiklik (1-5) ve kategori (TR · EN · RU · DE · ES · PT sinyaller; aksan/büyük-küçük harf duyarsız, kelime sınırlı kök eşleşmesi), tekilleştirme |
 | 🗂️ **Bulgular** | Çok boyutlu filtre (sorgu, metin, motor, kategori, min. kritiklik, etiket, vaka), sıralama, toplu işlemler (etiketle / kritiklik / kopyala / sil), satır içi düzenleme, **vaka yönetimi** (yeni → inceleniyor → doğrulandı / elendi + not), CSV · JSON · **STIX 2.1** |
 | 🧬 **Etiketleme + IOC** | Sayfayı Tor'dan çeker; Unicode/Türkçe duyarlı anahtar kelime çıkarımı; e-posta, BTC/XMR, IP, hash, kart (Luhn), SSH/API anahtarı, onion IOC'leri; pivot arama |
 | 🕸️ **Harita** | Sorgu → motor → sonuç ilişki grafiği (radial / tree / force), düğüm derinleştirme (sayfadaki linkleri grafa ekler), odaklan, izlemeye ekle |
@@ -58,10 +53,9 @@ CTI platformu.**
 
 ### Arayüz
 
-- **Nightwatch tasarım sistemi** — tek kaynaklı token'lar, açık / koyu / sistem teması (ilk boyamada sunucu tarafında uygulanır, yanıp sönme yok).
+- **vaka durumları** — tek kaynaklı token'lar, açık / koyu / sistem teması (ilk boyamada sunucu tarafında uygulanır, yanıp sönme yok).
 - **Komut paleti** (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>): sayfalara git, dark web'de ara, bulgularda filtrele, tema/dil değiştir.
 - **Klavye öncelikli:** <kbd>/</kbd> arama · <kbd>G</kbd> sonra <kbd>D</kbd>/<kbd>R</kbd>/<kbd>H</kbd>/<kbd>A</kbd>/<kbd>P</kbd>/<kbd>I</kbd>/<kbd>C</kbd>/<kbd>M</kbd> sayfalar · <kbd>?</kbd> yardım.
-- Akıcı mikro-etkileşimler: sayfalar arası görünüm geçişleri, kademeli giriş, sayaç animasyonları, imleç takipli ışık, iskelet yükleyiciler — `prefers-reduced-motion` tam desteklenir.
 - Erişilebilirlik: anlamsal işaretleme, odak tuzaklı modallar, klavyeyle tam gezinme, "içeriğe geç" bağlantısı.
 
 ## 🚀 Hızlı Başlangıç
@@ -114,12 +108,12 @@ değiştiğinde kullanıcı özelleştirmeleri korunur.
 
 | | |
 |---|---|
-| <img src="docs/screenshots/login.jpg" alt="Giriş"> **Giriş** — canlı radar, kilitleme geri sayımı | <img src="docs/screenshots/search.jpg" alt="Arama"> **Arama** — eşzamanlı motor taraması |
+| <img src="docs/screenshots/login.jpg" alt="Giriş"> **Giriş** — hesap ve oturum erişimi | <img src="docs/screenshots/search.jpg" alt="Arama"> **Arama** — eşzamanlı motor taraması |
 | <img src="docs/screenshots/results.jpg" alt="Bulgular"> **Bulgular** — filtre, vaka yönetimi, toplu işlem | <img src="docs/screenshots/graph.jpg" alt="Harita"> **Harita** — ilişki grafiği ve derinleştirme |
 | <img src="docs/screenshots/analytics.jpg" alt="Analiz"> **Analiz** — tema duyarlı grafikler | <img src="docs/screenshots/watchlist.jpg" alt="İzleme"> **İzleme Listesi** — uptime, değişiklik, captcha |
 | <img src="docs/screenshots/monitor.jpg" alt="Motorlar"> **Motorlar** — canlı sağlık ve aç/kapat | <img src="docs/screenshots/scheduled.jpg" alt="Planlı taramalar"> **Planlı Taramalar** — webhook bildirim merkezi |
 | <img src="docs/screenshots/audit.jpg" alt="Denetim kaydı"> **Denetim Kaydı** — hash zinciri doğrulama | <img src="docs/screenshots/account.jpg" alt="Hesabım"> **Hesabım** — 2FA ve API token'ları |
-| <img src="docs/screenshots/integrations.jpg" alt="Entegrasyonlar"> **Entegrasyonlar** — MISP ve TAXII 2.1 | <img src="docs/screenshots/dashboard-dark.jpg" alt="Koyu tema"> **Koyu tema** — Nightwatch tasarım sistemi |
+| <img src="docs/screenshots/integrations.jpg" alt="Entegrasyonlar"> **Entegrasyonlar** — MISP ve TAXII 2.1 | <img src="docs/screenshots/dashboard-dark.jpg" alt="Koyu tema"> **Koyu tema** — vaka durumları |
 | <img src="docs/screenshots/palette.jpg" alt="Komut paleti"> **Komut paleti** — <kbd>Ctrl</kbd>+<kbd>K</kbd> | <img src="docs/screenshots/dashboard-light.jpg" alt="Açık tema"> **Açık tema** — tek tıkla ya da sistemle uyumlu |
 
 <p align="center"><img src="docs/screenshots/mobile.jpg" alt="Mobil görünüm" width="300"></p>

@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-  <img alt="KeywordHunter — Dark Web Cyber Threat Intelligence Platform" src="docs/assets/banner-dark.svg" width="100%">
-</picture>
+# KeywordHunter
 
 [![CI](https://github.com/mehmetyasinuzun/Keyword-Hunter/actions/workflows/ci.yml/badge.svg)](https://github.com/mehmetyasinuzun/Keyword-Hunter/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mehmetyasinuzun/Keyword-Hunter?display_name=tag&sort=semver&color=6366f1)](https://github.com/mehmetyasinuzun/Keyword-Hunter/releases)
@@ -11,8 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](LICENSE)
 [![CSP](https://img.shields.io/badge/CSP-script%20%2B%20style%20'self'-34d399)](docs/FRONTEND.md)
 
-**A single-binary CTI platform that searches onion search engines concurrently over Tor,
-classifies findings automatically, extracts IOCs, monitors sites and alerts on new threats.**
+KeywordHunter gives threat intelligence teams a shared record of findings. Review a report, record a decision and hand off open work without copying raw evidence into team chat. The Go server stores findings in SQLite and serves the web interface in English and Turkish.
 
 [Features](#-features) · [Quick start](#-quick-start) · [Engines](#️-search-engines) · [Screenshots](#️-screenshots) · [Security](#️-security-model) · [**Türkçe**](README.md)
 
@@ -25,13 +21,13 @@ classifies findings automatically, extracts IOCs, monitors sites and alerts on n
   <img src="docs/screenshots/dashboard-light.jpg" alt="Operations dashboard — light theme" width="49%">
 </p>
 
-## 🎯 Why KeywordHunter?
+## Handing over a shift
 
-- **One console, the whole loop:** search → classify → extract IOCs → watch → alert → export as STIX.
-- **Tor-only, local-first:** all outbound traffic goes through Tor; data lives only in your SQLite file. No CDN, no telemetry.
-- **Single binary, zero runtime deps:** pure Go (no CGO), six platforms, ready-made Docker image.
-- **Built for teams:** admin / analyst / viewer roles, case status and analyst notes, scheduled scans, webhooks (Slack / Discord / Teams / SIEM), personal API tokens for SOAR/SIEM automation.
-- **Analyst experience:** command palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>), keyboard shortcuts, light/dark/system theme, Turkish + English UI, mobile-friendly.
+The demo above has 36 findings. Six have no status, ten are marked new and five are under investigation. A severity rating describes the finding. It cannot tell the next analyst whether anyone has reviewed it.
+
+1. Open **Case status → No status** to see records without a decision. The filter is `case=none`. A finding marked **New** already has a status.
+2. Open **Investigating** to continue work. Add a note with the last check and the next question, for example “The owner confirmed the report. Were the affected accounts notified?”
+3. Refresh the dashboard and choose **Copy handoff summary**. The snapshot contains a UTC timestamp and counts for each status. Titles, URLs, queries and notes stay out of the clipboard.
 
 ## ✨ Features
 
